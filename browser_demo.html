@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<title>Lokale Tool-Demo</title>
+<main>
+  <h1>Produktübersicht</h1>
+  <button id="filter" aria-expanded="false" aria-controls="filter-panel">Filter</button>
+  <section id="filter-panel" aria-label="Filteroptionen" hidden>
+    <h2>Filteroptionen</h2>
+    <label><input type="checkbox"> Nur verfügbare Produkte</label>
+  </section>
+  <section aria-label="Mehrdeutigkeitstest">
+    <h2>Mehrdeutigkeitstest</h2>
+    <button type="button">Details</button>
+    <button type="button">Details</button>
+  </section>
+</main>
+<script>
+  const filter = document.getElementById('filter');
+  const panel = document.getElementById('filter-panel');
+  filter.addEventListener('click', () => {
+    panel.hidden = !panel.hidden;
+    filter.setAttribute('aria-expanded', String(!panel.hidden));
+  });
+</script>

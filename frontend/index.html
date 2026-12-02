@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Mein AI-Chat</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" aria-label="Gespräche">
+    <a class="brand" href="/" aria-label="Startseite – setzt lokale Chats zurück"><span class="brand-mark">a</span><span>Sortimo´s CoCo AI<span class="brand-sub">DEIN ARBEITSBEREICH</span></span></a>
+    <button id="new-chat" class="new-chat"><span aria-hidden="true">＋</span> Neuer Chat</button>
+    <div class="side-heading">Chats</div>
+    <nav id="chat-list" class="chat-list" aria-label="Chatverlauf"></nav>
+    <div class="side-bottom"><span class="local-dot" aria-hidden="true"></span> Lokale Entwicklung<p>Chats bleiben nur bis zum Neuladen dieser Seite erhalten.</p></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">DEIN KI-ASSISTENT</span><h1 id="chat-title">Neuer Chat</h1></div><span id="connection" class="connection">Verbinde …</span></header>
+    <section id="messages" class="messages" role="log" aria-label="Nachrichten"></section>
+    <div class="composer-area">
+      <div id="error" class="error" role="alert" hidden></div>
+      <div id="busy" class="busy" role="status" hidden><span class="spinner" aria-hidden="true"></span> Antwort wird erstellt …</div>
+      <form id="chat-form" class="composer">
+        <label for="message" class="sr-only">Deine Nachricht</label>
+        <textarea id="message" placeholder="Schreibe eine Nachricht …" rows="2" maxlength="12000"></textarea>
+        <div class="composer-bottom"><span><kbd>Enter</kbd> senden · <kbd>Shift + Enter</kbd> neue Zeile</span><button id="send" type="submit" class="send" disabled>Senden <span aria-hidden="true">↑</span></button></div>
+      </form>
+      <p class="disclaimer">KI-Antworten können Fehler enthalten. Wichtige Angaben bitte überprüfen.</p>
+    </div>
+  </main>
+</div>
+</body>
+</html>
