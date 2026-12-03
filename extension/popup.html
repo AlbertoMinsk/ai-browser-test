@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mein AI – Aktiver Tab</title>
+  <link rel="stylesheet" href="popup.css"><script src="popup.js" defer></script>
+</head>
+<body>
+  <h1>Mein AI</h1>
+  <p class="intro">Du entscheidest, welche Seite geöffnet und welcher Inhalt an Foundry gesendet wird.</p>
+  <section>
+    <label for="url">Adresse für einen neuen Tab</label>
+    <input id="url" type="text" placeholder="https://…" autocomplete="off" maxlength="2048">
+    <button id="open">Adresse prüfen</button>
+    <div id="confirm-box" hidden>
+      <output id="confirm-url"></output>
+      <button id="confirm-open">In neuem Tab öffnen</button>
+      <button id="cancel-open">Abbrechen</button>
+    </div>
+  </section>
+  <section>
+    <button id="read">Aktiven Tab lesen</button>
+    <button id="handoff">Im Tab übernehmen</button>
+    <label for="snapshot">Vorschau (optional, bearbeitbar)</label>
+    <textarea id="snapshot" rows="4" maxlength="4500" placeholder="Enthält nach dem Lesen ausgewählte Überschriften und Button-Labels."></textarea>
+  </section>
+  <section>
+    <label for="pairing">Lokaler Kopplungscode aus dem Python-Terminal</label>
+    <input id="pairing" type="password" autocomplete="off" maxlength="100">
+    <label for="question">Deine Frage</label>
+    <textarea id="question" rows="2" maxlength="2000" placeholder="Welche Überschriften gibt es? "></textarea>
+    <button id="send" class="primary">Frage und Vorschau an Foundry senden</button>
+    <output id="answer" aria-live="polite"></output>
+    <button id="suggestion" hidden>URL-Vorschlag übernehmen</button>
+  </section>
+  <p id="status" role="status"></p>
+</body>
+</html>
